@@ -81,6 +81,39 @@ body::after {
     animation: site-code-float 8s ease-in-out infinite alternate;
 }
 
+.code-background-shapes {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.code-background-shapes span {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border: 1px solid rgba(180, 154, 255, .24);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(180, 154, 255, .12), rgba(255, 255, 255, .025));
+    box-shadow: 12px 16px 28px rgba(0, 0, 0, .25), inset 0 1px rgba(255, 255, 255, .08);
+    color: rgba(255, 255, 255, .28);
+    font: 700 18px/1 "JetBrains Mono", monospace;
+    transform: perspective(700px) rotateX(38deg) rotateY(-18deg) rotateZ(-12deg);
+    animation: code-shape-float 7s ease-in-out infinite alternate;
+}
+
+.code-background-shapes span:nth-child(1) { left: 4%; top: 18%; }
+.code-background-shapes span:nth-child(2) { left: 18%; top: 72%; width: 54px; height: 54px; animation-delay: -2s; }
+.code-background-shapes span:nth-child(3) { left: 42%; top: 12%; width: 62px; height: 62px; animation-delay: -4s; }
+.code-background-shapes span:nth-child(4) { right: 32%; top: 68%; animation-delay: -1s; }
+.code-background-shapes span:nth-child(5) { right: 7%; top: 24%; width: 58px; height: 58px; animation-delay: -5s; }
+.code-background-shapes span:nth-child(6) { right: 18%; bottom: 8%; width: 46px; height: 46px; animation-delay: -3s; }
+.code-background-shapes span:nth-child(7) { left: 52%; bottom: 12%; width: 50px; height: 50px; animation-delay: -6s; }
+.code-background-shapes span:nth-child(8) { left: 8%; bottom: 32%; width: 42px; height: 42px; animation-delay: -2.5s; }
+
 ::selection {
     background: rgba(180, 154, 255, .28);
     color: #fff;
@@ -447,6 +480,15 @@ footer {
     }
 }
 
+@keyframes code-shape-float {
+    from {
+        transform: translateY(-8px) perspective(700px) rotateX(38deg) rotateY(-18deg) rotateZ(-12deg);
+    }
+    to {
+        transform: translateY(10px) perspective(700px) rotateX(52deg) rotateY(12deg) rotateZ(8deg);
+    }
+}
+
 @media (max-width: 768px) {
     .topbar,
     .hero {
@@ -490,6 +532,20 @@ footer {
         opacity: .72;
         font-size: 16px;
         transform: translateY(-50%) perspective(700px) rotateX(10deg) rotateY(-30deg) rotateZ(-7deg);
+    }
+
+    .code-background-shapes span {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        font-size: 12px;
+        opacity: .7;
+    }
+
+    .code-background-shapes span:nth-child(1),
+    .code-background-shapes span:nth-child(4),
+    .code-background-shapes span:nth-child(7) {
+        display: none;
     }
 
     .card:hover,
