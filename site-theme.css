@@ -53,7 +53,7 @@ body::before {
 }
 
 body::after {
-    content: "</>\A { }\A const LAB = 2;\A 0101";
+    content: "def study():\A    print('Python')\A\Astudy()";
     white-space: pre;
     position: fixed;
     z-index: -1;
@@ -126,6 +126,13 @@ select:focus-visible,
 [tabindex]:focus-visible {
     outline: 2px solid var(--cyan) !important;
     outline-offset: 3px;
+}
+
+.back-home:hover,
+a.back-home:hover {
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, .55) !important;
+    background: rgba(255, 255, 255, .1) !important;
 }
 
 .topbar,
@@ -224,7 +231,7 @@ select:focus-visible,
 }
 
 .hero::before {
-    content: "{ }";
+    content: "def";
     width: clamp(180px, 21vw, 250px);
     height: clamp(120px, 15vw, 170px);
     top: 50%;
@@ -235,7 +242,7 @@ select:focus-visible,
 }
 
 .hero::after {
-    content: "</>";
+    content: "py";
     width: clamp(82px, 10vw, 118px);
     height: clamp(82px, 10vw, 118px);
     top: 54%;
@@ -247,7 +254,7 @@ select:focus-visible,
 }
 
 .module-hero::before {
-    content: "</>";
+    content: "py";
     width: 190px;
     height: 135px;
     inset-inline-end: 8%;

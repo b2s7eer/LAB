@@ -120,6 +120,44 @@
   }
   .topbar nav a:hover{color:var(--cyan);}
 
+  .app-menu{
+    position:relative;
+    display:inline-block;
+    margin-inline-start:28px;
+  }
+  .app-menu summary{
+    list-style:none;
+    color:var(--text-dim);
+    font-size:.95rem;
+    cursor:pointer;
+    transition:color .25s ease;
+  }
+  .app-menu summary::-webkit-details-marker{display:none;}
+  .app-menu summary i{margin-inline-start:7px;font-size:.7rem;}
+  .app-menu[open] summary,
+  .app-menu summary:hover{color:var(--cyan);}
+  .app-menu-links{
+    position:absolute;
+    top:calc(100% + 16px);
+    right:0;
+    width:220px;
+    padding:.55rem;
+    background:rgba(30,30,30,.98);
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 16px 35px rgba(0,0,0,.35);
+  }
+  .app-menu-links a{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:0;
+    padding:.65rem .75rem;
+    border-radius:8px;
+  }
+  .app-menu-links a:hover{background:rgba(0,255,204,.08);}
+  .app-menu-links i{color:var(--cyan);width:18px;text-align:center;}
+
   /* ---------- Hero ---------- */
   .hero{
     position:relative;
@@ -413,7 +451,16 @@
   }
 
   @media (max-width:768px){
-    .topbar nav{display:none;}
+    .topbar nav{
+      display:flex;
+      align-items:center;
+    }
+    .topbar nav>a{display:none;}
+    .app-menu{margin-inline-start:0;}
+    .app-menu-links{
+      left:0;
+      right:auto;
+    }
     .hero{padding:6rem 6% 4rem;}
     .subjects{grid-template-columns:1fr;}
     .card{width:100%;}
@@ -432,13 +479,12 @@
 <div class="grid-overlay"></div>
 
 <div class="banner-container">
-  <span class="banner-text">✨صدقه جاريه عن حواء ابراهيم يونس  - خديجه محمد الحسن✨</span>
+  <span class="banner-text">صدقه جاريه عن حواء ابراهيم يونس </span>
 </div>
 
 <header class="topbar">
   <div class="brand"><span dir="ltr" style="display: inline-flex; align-items: baseline; font-weight: bold; font-size: 1.2rem; color: #fff;">LAB S2</span></div>
   <nav>
-    <a href="#subjects">المواد الدراسية</a>
     <a href="#contact">تواصل معنا</a>
   </nav>
 </header>
@@ -469,6 +515,9 @@
         <a class="btn btn-primary" href="../اساليب البرمجه/pm.html">
           <i class="fa-solid fa-arrow-left-long"></i> الدخول للمنصة
         </a>
+        <a class="btn btn-outline" href="../اساليب البرمجه/app-download.html">
+          <i class="fa-solid fa-download"></i> تطبيقات المادة
+        </a>
       </div>
     </div>
 
@@ -493,6 +542,9 @@
         <a class="btn btn-primary" href="../نضم التشغيل/op.html">
           <i class="fa-solid fa-arrow-left-long"></i> الدخول للمنصة
         </a>
+        <a class="btn btn-outline" href="downloads.html#operating-systems">
+          <i class="fa-solid fa-download"></i> تطبيقات المادة
+        </a>
       </div>
     </div>
   </div>
@@ -500,8 +552,8 @@
 <section id="contact" class="contact">
   <div class="section-head">
     <h2>تواصل مع المطور</h2>
-    <p class="developer-name">م/بشير حامد بشير جابر</p>
-    <p>لأي استفسار أو اقتراح، تقدر تتواصل عن طريق القنوات التالية.</p>
+    <p class="developer-name">م/ بشير حامد بشير جابر </p>
+    <p>اي استفسار او اقتراح خش طوالي </p>
   </div>
 
   <div class="social-row">
@@ -509,7 +561,7 @@
       <i class="fa-brands fa-whatsapp"></i>
       <span>واتساب</span>
     </a>
-    <a class="social-btn" href="mailto:b2s7eer@gmail.com" aria-label="البريد الإلكتروني: b2s7eer@gmail.com">
+    <a class="social-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=b2s7eer@gmail.com" target="_blank" rel="noopener" aria-label="البريد الإلكتروني: b2s7eer@gmail.com">
       <i class="fa-solid fa-envelope"></i>
       <span>البريد الإلكتروني</span>
     </a>
@@ -521,7 +573,7 @@
 </section>
 
 <footer>
-  <p>© <span id="year"></span> <span class="mark">LAB S2</span> — جميع الحقوق محفوظة</p>
+  <p>© <span id="year"></span> <span class="mark">basheer hamid</span> — جميع الحقوق محفوظة</p>
 </footer>
 
 <script>
@@ -529,14 +581,14 @@
 </script>
 
 <div class="code-background-shapes" aria-hidden="true">
-  <span>&lt;/&gt;</span>
-  <span>{ }</span>
-  <span>01</span>
-  <span>&lt;div&gt;</span>
-  <span>{ }</span>
-  <span>10</span>
-  <span>const</span>
-  <span>&lt;/&gt;</span>
+  <span>def</span>
+  <span>py</span>
+  <span>for</span>
+  <span>return</span>
+  <span>class</span>
+  <span>print()</span>
+  <span>input()</span>
+  <span>list</span>
 </div>
 </body>
 </html>
