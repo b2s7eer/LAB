@@ -552,6 +552,69 @@
                 font-family: var(--font-ar);
             }
 
+            /* ---------- Command reference tables ---------- */
+            .command-groups {
+                display: grid;
+                gap: 18px;
+            }
+
+            .command-group {
+                overflow: hidden;
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+            }
+
+            .command-group-title {
+                margin: 0;
+                padding: 14px 18px;
+                border-bottom: 1px solid var(--line);
+                color: var(--text);
+                font-size: 17px;
+            }
+
+            .command-table-wrap {
+                overflow-x: auto;
+            }
+
+            .command-table {
+                width: 100%;
+                min-width: 380px;
+                border-collapse: collapse;
+                text-align: start;
+            }
+
+            .command-table th,
+            .command-table td {
+                padding: 11px 16px;
+                border-bottom: 1px solid var(--line-soft);
+                vertical-align: middle;
+            }
+
+            .command-table th {
+                background: var(--panel-2);
+                color: var(--text-dim);
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .command-table tbody tr:last-child td {
+                border-bottom: 0;
+            }
+
+            .command-table tbody tr:hover {
+                background: rgba(47,230,230,.035);
+            }
+
+            .command-code {
+                color: var(--cyan);
+                direction: ltr;
+                display: inline-block;
+                font: 13px var(--font-mono);
+                unicode-bidi: isolate;
+                white-space: nowrap;
+            }
+
             /* ---------- Quiz ---------- */
             .quiz-intro {
                 background: var(--panel);
@@ -903,6 +966,10 @@
                         <span class="dot"></span>
                         <span data-i18n="tabDictionary">Dictionary</span>
                     </button>
+                    <button id="tab-btn-commands" class="tab-btn" onclick="showView('commands')">
+                        <span class="dot"></span>
+                                <span data-i18n="tabCommands">Commands</span>
+                    </button>
                 </nav>
             </header>
             <main>
@@ -979,6 +1046,15 @@
                     <input type="text" class="dict-search" id="dict-search" oninput="renderDictionary()" data-i18n-placeholder="dictSearchPlaceholder" placeholder="Search a term…">
                     <div class="dict-count" id="dict-count"></div>
                     <div class="dict-grid" id="dict-grid"></div>
+                </section>
+                <!-- ============ COMMANDS VIEW ============ -->
+                <section id="view-commands" class="view">
+                    <div class="page-head">
+                        <div class="page-eyebrow" data-i18n="commandsEyebrow">REFERENCE</div>
+                        <h1 class="page-title" data-i18n="commandsTitle">Linux Commands</h1>
+                        <p class="page-sub" data-i18n="commandsSub">A categorized reference for CentOS file and navigation commands.</p>
+                    </div>
+                    <div class="command-groups" id="command-groups"></div>
                 </section>
             </main>
             <footer>
@@ -2767,6 +2843,7 @@
                     tabSummaries: "Summaries",
                     tabQuiz: "Quiz Bank",
                     tabDictionary: "Dictionary",
+                    tabCommands: "Commands",
                     revisionEyebrow: "REVISION",
                     summariesTitle: "Summaries & Revision",
                     summariesSub: "Ten labs from the Linux Operating System II manual, condensed into quick-reference cards.",
@@ -2787,6 +2864,11 @@
                     dictSub: "Every key Linux term from the manual, paired with its Arabic translation.",
                     dictSearchPlaceholder: "Search a term…",
                     dictCount: (n, t) => `${n} of ${t} terms`,
+                    commandsEyebrow: "REFERENCE",
+                    commandsTitle: "Linux Commands",
+                    commandsSub: "A categorized reference for CentOS file and navigation commands.",
+                    commandColumn: "Command",
+                    functionColumn: "Function",
                     footerText: "Linux Operating System II Lab Companion",
                     labOpen: "Read summary",
                     labClose: "Hide summary",
@@ -2799,6 +2881,7 @@
                     tabSummaries: "الملخصات",
                     tabQuiz: "بنك الأسئلة",
                     tabDictionary: "القاموس",
+                    tabCommands: "الأوامر",
                     revisionEyebrow: "مراجعة",
                     summariesTitle: "الملخصات والمراجعة",
                     summariesSub: "عشرة دروس من دليل نظام التشغيل لينكس II، ملخصة في بطاقات مرجعية سريعة.",
@@ -2819,6 +2902,11 @@
                     dictSub: "كل مصطلح أساسي من الدليل، مقترنًا بترجمته العربية.",
                     dictSearchPlaceholder: "ابحث عن مصطلح…",
                     dictCount: (n, t) => `${n} من ${t} مصطلح`,
+                    commandsEyebrow: "مرجع",
+                    commandsTitle: "أوامر لينكس",
+                    commandsSub: "مرجع مصنّف لأوامر الملفات والتنقل في سينتوس.",
+                    commandColumn: "الأمر",
+                    functionColumn: "الوظيفة",
                     footerText: "رفيقك في معمل نظام التشغيل لينكس II",
                     labOpen: "عرض الملخص",
                     labClose: "إخفاء الملخص",
@@ -2845,6 +2933,100 @@
                 // qIndex -> selected option index
                 submitted: false,
             };
+
+            const COMMAND_GROUPS = [
+                {
+                    title: { ar: "التنقل", en: "Navigation" },
+                    commands: [
+                        { command: "pwd", ar: "يعرض المكان الحالي", en: "Prints the current location" },
+                        { command: "ls", ar: "يعرض الملفات والمجلدات في المكان الحالي", en: "Lists files and directories in the current location" },
+                        { command: "ls -l", ar: "يعرض التفاصيل: الحجم والتاريخ والصلاحيات", en: "Lists details including size, date, and permissions" },
+                        { command: "ls -a", ar: "يعرض الملفات المخفية", en: "Includes hidden files" },
+                        { command: "ls -la", ar: "يعرض كل شيء بالتفاصيل، بما في ذلك الملفات المخفية", en: "Shows detailed information, including hidden files" },
+                        { command: "ls -lh", ar: "يعرض الأحجام بشكل مقروء مثل KB وMB", en: "Shows file sizes in a readable format such as KB and MB" },
+                        { command: "cd Desktop", ar: "يدخل داخل مجلد سطح المكتب", en: "Changes to the Desktop directory" },
+                        { command: "cd Documents", ar: "يدخل داخل مجلد المستندات", en: "Changes to the Documents directory" },
+                        { command: "cd ..", ar: "يصعد خطوة واحدة إلى مجلد أعلى", en: "Moves up one directory" },
+                        { command: "cd ../..", ar: "يصعد خطوتين إلى مجلد أعلى", en: "Moves up two directories" },
+                        { command: "cd ~", ar: "يرجع للمجلد الرئيسي Home", en: "Returns to the home directory" },
+                        { command: "cd", ar: "يرجع للمجلد الرئيسي Home", en: "Returns to the home directory" },
+                        { command: "cd /", ar: "ينتقل إلى الجذر، أعلى مجلد في النظام", en: "Changes to the root directory" },
+                        { command: "cd -", ar: "يرجع للمكان الذي كنت فيه قبلًا", en: "Returns to the previous location" },
+                        { command: "cd /home/user/Desktop", ar: "ينتقل لمسار كامل مباشرة", en: "Changes directly to an absolute path" }
+                    ]
+                },
+                {
+                    title: { ar: "المجلدات", en: "Directories" },
+                    commands: [
+                        { command: "mkdir name", ar: "ينشئ مجلدًا جديدًا", en: "Creates a new directory" },
+                        { command: "mkdir -p a/b/c", ar: "ينشئ مجلدات متداخلة مرة واحدة", en: "Creates nested directories in one command" },
+                        { command: "rmdir name", ar: "يحذف مجلدًا فارغًا", en: "Removes an empty directory" },
+                        { command: "rm -r name", ar: "يحذف مجلدًا مع كل محتوياته", en: "Removes a directory and its contents" },
+                        { command: "rm -rf name", ar: "يحذف مجلدًا بالقوة دون أسئلة؛ انتبه منه", en: "Force-removes a directory without prompting; use with care" }
+                    ]
+                },
+                {
+                    title: { ar: "الملفات", en: "Files" },
+                    commands: [
+                        { command: "touch file.txt", ar: "ينشئ ملفًا فارغًا", en: "Creates an empty file" },
+                        { command: "cp file1 file2", ar: "ينسخ ملفًا", en: "Copies a file" },
+                        { command: "cp -r dir1 dir2", ar: "ينسخ مجلدًا كاملًا", en: "Copies a directory and its contents" },
+                        { command: "mv file1 file2", ar: "يغير اسم الملف", en: "Renames a file" },
+                        { command: "mv file /path/", ar: "ينقل الملف لمكان ثانٍ", en: "Moves a file to another location" },
+                        { command: "rm file", ar: "يحذف ملفًا", en: "Removes a file" },
+                        { command: "rm -i file", ar: "يحذف ملفًا بعد السؤال", en: "Prompts before removing a file" }
+                    ]
+                },
+                {
+                    title: { ar: "عرض محتوى الملفات", en: "Viewing File Contents" },
+                    commands: [
+                        { command: "cat file", ar: "يعرض محتوى الملف كاملًا", en: "Prints the entire file" },
+                        { command: "less file", ar: "يعرض الملف صفحة صفحة؛ للخروج اضغط q", en: "Views a file page by page; press q to exit" },
+                        { command: "head file", ar: "يعرض أول عشرة أسطر", en: "Prints the first ten lines" },
+                        { command: "tail file", ar: "يعرض آخر عشرة أسطر", en: "Prints the last ten lines" },
+                        { command: "tail -f file", ar: "يتابع آخر الملف مباشرة", en: "Follows new content appended to a file" },
+                        { command: "nano file", ar: "يفتح الملف في محرر نصوص بسيط", en: "Opens a file in the Nano text editor" },
+                        { command: "vi file", ar: "يفتح الملف في محرر Vi", en: "Opens a file in the Vi editor" }
+                    ]
+                },
+                {
+                    title: { ar: "البحث", en: "Search" },
+                    commands: [
+                        { command: "find / -name file", ar: "يبحث عن ملف بالاسم", en: "Searches for a file by name" },
+                        { command: "locate file", ar: "يبحث عن ملف بسرعة", en: "Quickly searches for a file" },
+                        { command: "which command", ar: "يعرض مكان أمر معين", en: "Shows the location of a command" },
+                        { command: "grep word file", ar: "يبحث عن كلمة داخل ملف", en: "Searches for a word inside a file" },
+                        { command: "grep -r word dir", ar: "يبحث عن كلمة داخل كل ملفات مجلد", en: "Searches recursively through files in a directory" }
+                    ]
+                },
+                {
+                    title: { ar: "الصلاحيات", en: "Permissions" },
+                    commands: [
+                        { command: "chmod 755 file", ar: "يغير صلاحيات الملف", en: "Changes file permissions" },
+                        { command: "chmod +x file", ar: "يعطي الملف صلاحية التنفيذ", en: "Adds execute permission to a file" },
+                        { command: "chown user file", ar: "يغير مالك الملف", en: "Changes the file owner" }
+                    ]
+                },
+                {
+                    title: { ar: "الحجم والمساحة", en: "Size and Disk Space" },
+                    commands: [
+                        { command: "du -sh dir", ar: "يعرض حجم المجلد", en: "Shows the size of a directory" },
+                        { command: "df -h", ar: "يعرض المساحة الفاضية في الأقراص", en: "Shows available disk space in a readable format" },
+                        { command: "wc -l file", ar: "يعد أسطر الملف", en: "Counts the lines in a file" }
+                    ]
+                },
+                {
+                    title: { ar: "أوامر مساعدة", en: "Help and Archives" },
+                    commands: [
+                        { command: "clear", ar: "ينظف الشاشة", en: "Clears the screen" },
+                        { command: "history", ar: "يعرض الأوامر التي كتبتها قبلًا", en: "Shows previously entered commands" },
+                        { command: "man command", ar: "يعرض دليل الأمر", en: "Displays the command manual" },
+                        { command: "command --help", ar: "يعرض مساعدة سريعة للأمر", en: "Shows brief help for a command" },
+                        { command: "tar -czf a.tar.gz dir", ar: "يضغط مجلدًا في ملف", en: "Compresses a directory into an archive" },
+                        { command: "tar -xzf a.tar.gz", ar: "يفك ضغط الملف", en: "Extracts an archive" }
+                    ]
+                }
+            ];
 
             /* ============================================================
    INIT
@@ -2877,6 +3059,7 @@
 
                 renderLabs();
                 renderDictionary();
+                renderCommandGuide();
                 if (state.currentQuiz.length)
                     renderQuestions();
                 if (state.submitted)
@@ -2888,6 +3071,59 @@
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 document.getElementById('view-' + name).classList.add('active');
                 document.getElementById('tab-btn-' + name).classList.add('active');
+            }
+
+            function renderCommandGuide() {
+                const container = document.getElementById('command-groups');
+                container.replaceChildren();
+                const t = STR[state.lang];
+
+                COMMAND_GROUPS.forEach(group => {
+                    const section = document.createElement('section');
+                    section.className = 'command-group';
+
+                    const title = document.createElement('h2');
+                    title.className = 'command-group-title';
+                    title.textContent = group.title[state.lang];
+                    section.appendChild(title);
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'command-table-wrap';
+                    const table = document.createElement('table');
+                    table.className = 'command-table';
+                    table.setAttribute('dir', state.lang === 'ar' ? 'rtl' : 'ltr');
+
+                    const head = document.createElement('thead');
+                    const headerRow = document.createElement('tr');
+                    [t.commandColumn, t.functionColumn].forEach(label => {
+                        const cell = document.createElement('th');
+                        cell.scope = 'col';
+                        cell.textContent = label;
+                        headerRow.appendChild(cell);
+                    });
+                    head.appendChild(headerRow);
+                    table.appendChild(head);
+
+                    const body = document.createElement('tbody');
+                    group.commands.forEach(item => {
+                        const row = document.createElement('tr');
+                        const commandCell = document.createElement('td');
+                        const code = document.createElement('code');
+                        code.className = 'command-code';
+                        code.textContent = item.command;
+                        commandCell.appendChild(code);
+
+                        const descriptionCell = document.createElement('td');
+                        descriptionCell.textContent = item[state.lang];
+                        row.appendChild(commandCell);
+                        row.appendChild(descriptionCell);
+                        body.appendChild(row);
+                    });
+                    table.appendChild(body);
+                    wrapper.appendChild(table);
+                    section.appendChild(wrapper);
+                    container.appendChild(section);
+                });
             }
 
             /* ============================================================
@@ -3138,6 +3374,7 @@
             document.getElementById('stat-labs').textContent = DATA.labs.length;
             renderLabs();
             renderDictionary();
+            renderCommandGuide();
             showView('summaries');
         </script>
     <div class="code-background-shapes" aria-hidden="true">
